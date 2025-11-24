@@ -24,7 +24,7 @@ class AuthController extends Controller
         $data = [
             'success' => $success,
         ];
-        return Inertia::render('auth/LoginPage', $data);
+        return Inertia::render('Auth/LoginPage', $data);
     }
 
     public function postLogin(Request $request)
@@ -41,8 +41,8 @@ class AuthController extends Controller
             ])->onlyInput('email');
         }
 
-        // Jika berhasil, redirect ke halaman home
-        return redirect()->route('home');
+        // PERUBAHAN: Tambahkan flash message sukses untuk login
+        return redirect()->route('home')->with('success', 'Selamat datang kembali!');
     }
 
     // Register
@@ -54,7 +54,7 @@ class AuthController extends Controller
         }
 
         $data = [];
-        return Inertia::render('auth/RegisterPage', $data);
+        return Inertia::render('Auth/RegisterPage', $data);
     }
 
     public function postRegister(Request $request)
@@ -62,8 +62,8 @@ class AuthController extends Controller
         // Validasi input pendaftaran
         $request->validate([
             'name' => 'required|string|max:50',
-            'email' => 'required|string|email|max:255|unique:users',
-            'password' => 'required|string',
+            'email' => 'required|string|email|max:255|unique:users', // Aturan 'unique:users' akan memicu pesan kustom "Email telah digunakan."
+            'password' => 'required|string|min:6',
         ]);
 
         // Daftarkan user
@@ -73,7 +73,7 @@ class AuthController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
-        // Redirect ke halaman login dengan pesan sukses
+        // Redirect ke halaman login dengan pesan sukses (sudah ada)
         return redirect()->route('auth.login')->with('success', 'Pendaftaran berhasil dilakukan! Silakan login.');
     }
 
@@ -85,6 +85,7 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('auth.login');
+        // PERUBAHAN: Tambahkan flash message sukses untuk logout
+        return redirect()->route('auth.login')->with('success', 'Anda telah berhasil logout.');
     }
 }

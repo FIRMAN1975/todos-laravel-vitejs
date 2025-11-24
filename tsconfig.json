@@ -6,7 +6,7 @@
         "baseUrl": "./",
         "paths": {
             "@/*": ["./resources/js/*"],
-            "@/components/*": ["resources/js/components/*"],
+            "@/components/*": ["./resources/js/Components/*"],
             "@/lib/*": ["./resources/js/lib/*"]
         },
         "lib": ["dom", "dom.iterable", "esnext"],

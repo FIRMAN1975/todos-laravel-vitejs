@@ -1,20 +1,20 @@
 import React from "react";
-import AuthLayout from "@/layouts/AuthLayout";
+import AuthLayout from "@/Layouts/AuthLayout";
 import {
     Card,
     CardContent,
     CardDescription,
     CardHeader,
     CardTitle,
-} from "@/components/ui/card";
+} from "@/Components/ui/card";
 import {
     Field,
     FieldLabel,
     FieldDescription,
     FieldGroup,
-} from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
+} from "@/Components/ui/field";
+import { Input } from "@/Components/ui/input";
+import { Button } from "@/Components/ui/button";
 import { Link, useForm } from "@inertiajs/react";
 
 export default function RegisterPage() {
@@ -26,7 +26,7 @@ export default function RegisterPage() {
 
     const handleSubmit = (event) => {
         event.preventDefault();
-        post("/auth/register/post", {
+        post("/auth/register", {
             onSuccess: () => {
                 // Redirect ke halaman login setelah pendaftaran berhasil
                 reset("name", "email", "password");
@@ -87,9 +87,9 @@ export default function RegisterPage() {
                                             }
                                             required
                                         />
-                                        {errors.password && (
+                                        {errors.email && (
                                             <div className="text-sm text-red-600">
-                                                {errors.password}
+                                                {errors.email}
                                             </div>
                                         )}
                                     </Field>
